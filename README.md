@@ -56,34 +56,13 @@
 
 ## Architecture
 
-> **Interactive Architecture:** Click the diagram below to launch the [live interactive architecture explorer](https://arenredd.github.io/vigilantx/architecture.html), or read [architecture.md](architecture.md).
-
 <p align="center">
   <a href="https://arenredd.github.io/vigilantx/architecture.html">
-    <img src="docs/architecture-demo.gif" width="900" alt="VigilantX interactive architecture diagram" />
+    <img src="docs/architecture.svg" width="880" alt="VigilantX interactive architecture diagram" />
   </a>
 </p>
 
-```text
-                    ┌───────────────────────────────────────────┐
-  Browser (:3000) ──┤  Nginx Reverse Proxy (nginx/nginx.conf)   │
-                    └─────────────┬───────────────┬─────────────┘
-                                  │ /             │ /intel/
-                                  ▼               ▼
-                    ┌──────────────────┐   ┌───────────────────────────┐
-                    │ Command Dashboard│   │ vigilantx-intel (Next.js) │
-                    │ Next.js 16 +     │   │ MapLibre GL, Satellites,  │
-                    │ Zyron AI (API)   │   │ Aviation, CCTV, Markets,  │
-                    └──────────────────┘   │ Conflict Zones, IOCs      │
-                                           └─────────────┬─────────────┘
-                                                         │ :4000
-                                                         ▼
-                                           ┌───────────────────────────┐
-                                           │ vigilantx-intel-scanner   │
-                                           │ Express 5 + OpenSanctions │
-                                           │ OFAC SDN & Wikidata Graph │
-                                           └───────────────────────────┘
-```
+> Click the diagram to open the [live interactive explorer](https://arenredd.github.io/vigilantx/architecture.html) or read [architecture.md](architecture.md).
 
 ### Detection & Response Pipeline Layers
 
