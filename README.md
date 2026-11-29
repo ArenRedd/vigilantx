@@ -1,16 +1,46 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/graph.svg?title=VigilantX&subtitle=6-Layer+Autonomous+Threat+Defense+%26+OSINT&logo=shield&mode=dark" />
+    <img alt="VigilantX — 6-Layer Autonomous Threat Defense & OSINT" src="https://shieldcn.dev/header/graph.svg?title=VigilantX&subtitle=6-Layer+Autonomous+Threat+Defense+%26+OSINT&logo=shield&mode=light" />
+  </picture>
+</p>
 
-# VIGILANTX
+<p align="center">
+  <a href="https://github.com/ArenRedd/vigilantx/stargazers">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/stars/ArenRedd/vigilantx.svg?variant=secondary&mode=dark" />
+      <img alt="GitHub stars" src="https://shieldcn.dev/github/stars/ArenRedd/vigilantx.svg?variant=secondary&mode=light" />
+    </picture>
+  </a>
+  <a href="https://github.com/ArenRedd/vigilantx/commits/main">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/last-commit/ArenRedd/vigilantx.svg?variant=secondary&mode=dark" />
+      <img alt="GitHub last commit" src="https://shieldcn.dev/github/last-commit/ArenRedd/vigilantx.svg?variant=secondary&mode=light" />
+    </picture>
+  </a>
+  <a href="https://nextjs.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Next.js-16-zinc.svg?variant=secondary&logo=nextdotjs&mode=dark" />
+      <img alt="Next.js 16" src="https://shieldcn.dev/badge/Next.js-16-zinc.svg?variant=secondary&logo=nextdotjs&mode=light" />
+    </picture>
+  </a>
+  <a href="https://www.typescriptlang.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/TypeScript-5-blue.svg?variant=secondary&logo=typescript&mode=dark" />
+      <img alt="TypeScript 5" src="https://shieldcn.dev/badge/TypeScript-5-blue.svg?variant=secondary&logo=typescript&mode=light" />
+    </picture>
+  </a>
+  <a href="docker-compose.yml">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Docker-Compose-cyan.svg?variant=secondary&logo=docker&mode=dark" />
+      <img alt="Docker Compose" src="https://shieldcn.dev/badge/Docker-Compose-cyan.svg?variant=secondary&logo=docker&mode=light" />
+    </picture>
+  </a>
+</p>
 
-### Autonomous 6-Layer Threat Defense & Global OSINT Platform
-
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Docker](https://img.shields.io/badge/Docker_Compose-Unified_Stack-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
-
-<img src="https://media0.giphy.com/media/ELham0Mveox9e/giphy.gif" width="440" alt="Global cyber threat telemetry pulse" />
-
-</div>
+<p align="center">
+  <img src="https://media0.giphy.com/media/ELham0Mveox9e/giphy.gif" width="440" alt="Global cyber threat telemetry pulse" />
+</p>
 
 ---
 
