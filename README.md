@@ -56,7 +56,13 @@
 
 ## Architecture
 
-> **Interactive Architecture:** Open [architecture.html](architecture.html) in a browser to click through all 6 detection layers, Zyron AI flows, and OSINT lookups, or read [architecture.md](architecture.md).
+> **Interactive Architecture:** Click the diagram below to launch the [live interactive architecture explorer](https://arenredd.github.io/vigilantx/architecture.html), or read [architecture.md](architecture.md).
+
+<p align="center">
+  <a href="https://arenredd.github.io/vigilantx/architecture.html">
+    <img src="docs/architecture-demo.gif" width="900" alt="VigilantX interactive architecture diagram" />
+  </a>
+</p>
 
 ```text
                     ┌───────────────────────────────────────────┐
