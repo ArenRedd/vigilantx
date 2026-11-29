@@ -56,6 +56,8 @@
 
 ## Architecture
 
+> **Interactive Architecture:** Open [architecture.html](architecture.html) in a browser to click through all 6 detection layers, Zyron AI flows, and OSINT lookups, or read [architecture.md](architecture.md).
+
 ```text
                     ┌───────────────────────────────────────────┐
   Browser (:3000) ──┤  Nginx Reverse Proxy (nginx/nginx.conf)   │
