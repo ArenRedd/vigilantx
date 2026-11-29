@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# VIGILANTX
 
-First, run the development server:
+### Autonomous 6-Layer Threat Defense & Global OSINT Platform
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Docker](https://img.shields.io/badge/Docker_Compose-Unified_Stack-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
+
+<img src="https://media0.giphy.com/media/ELham0Mveox9e/giphy.gif" width="440" alt="Global cyber threat telemetry pulse" />
+
+</div>
+
+---
+
+**VigilantX** unifies a **Command Dashboard** (six-layer autonomous detection, AI risk scoring, cyber-range validation, and response orchestration) with **`vigilantx-intel`** (a real-time GPU-accelerated OSINT & RECON engine) behind a single Nginx reverse proxy.
+
+## Command Dashboard Walkthrough
+
+<p align="center">
+  <img src="docs/dashboard-demo.gif" width="900" alt="VigilantX Command Dashboard walkthrough" />
+</p>
+
+---
+
+## Architecture
+
+```text
+                    ┌───────────────────────────────────────────┐
+  Browser (:3000) ──┤  Nginx Reverse Proxy (nginx/nginx.conf)   │
+                    └─────────────┬───────────────┬─────────────┘
+                                  │ /             │ /intel/
+                                  ▼               ▼
+                    ┌──────────────────┐   ┌───────────────────────────┐
+                    │ Command Dashboard│   │ vigilantx-intel (Next.js) │
+                    │ Next.js 16 +     │   │ MapLibre GL, Satellites,  │
+                    │ Zyron AI (API)   │   │ Aviation, CCTV, Markets,  │
+                    └──────────────────┘   │ Conflict Zones, IOCs      │
+                                           └─────────────┬─────────────┘
+                                                         │ :4000
+                                                         ▼
+                                           ┌───────────────────────────┐
+                                           │ vigilantx-intel-scanner   │
+                                           │ Express 5 + OpenSanctions │
+                                           │ OFAC SDN & Wikidata Graph │
+                                           └───────────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Detection & Response Pipeline Layers
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | Layer | Description |
+| --- | --- | --- |
+| `/dashboard` | **Command Dashboard** | Executive KPI metrics, active threat source ranges, and live pipeline activity feed |
+| `/alerts` | **Alert Triage** | Kanban & list triage workflow (`Open` → `Triaged` → `In Progress` → `Validated` → `Resolved`) with detail drawer |
+| `/siem` | **SIEM Ingestion** | Telemetry stream health, event volume, and normalization monitoring |
+| `/detection` | **Threat Detection (IDS)** | MITRE ATT&CK-mapped detection rules and match volume |
+| `/zyron` | **Zyron AI Risk** | Server-side AI risk scoring (`0–100`) and natural-language analyst chat via OmniRoute (`/api/zyron/score`, `/api/zyron/chat`) |
+| `/cyber-range` | **Cyber Range** | Automated exploitability validation before firing production responses |
+| `/response-log` | **Orchestrator** | Automated containment & response execution audit trail |
+| `/intel` | **OSINT Engine** | Live flights, satellites, earthquakes, CCTV feeds, conflict zones, crypto/sanctions & malware IOCs (`vigilantx-intel/`) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Quick Start
 
-To learn more about Next.js, take a look at the following resources:
+### Option 1: Unified Docker Stack (Recommended)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.example .env
+# Fill OMNIROUTE_API_KEY (and optional SCANNER_KEY) in .env
+docker compose up -d --build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open **http://localhost:3000** (`/` for Command Dashboard, `/intel/` for OSINT Engine, `:4000` for scanner API).
 
-## Deploy on Vercel
+### Option 2: Local Development
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Terminal 1 — Command Dashboard (:3000)
+cp .env.example .env.local
+npm install
+npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Terminal 2 — OSINT Engine (:3002, basePath /intel)
+cd vigilantx-intel
+cp .env.example .env.local
+npm install
+npm run dev -- -p 3002
+```
+
+---
+
+## Verification
+
+```bash
+# Command Dashboard lint
+npm run lint
+
+# OSINT Engine unit test suite (Vitest)
+cd vigilantx-intel && npm test
+```
+
+> **Security:** Never commit `.env` or `.env.local` files. All OmniRoute AI calls execute server-side only inside Next.js API routes (`src/lib/omniroute.ts`). See [vigilantx-intel/SECURITY.md](vigilantx-intel/SECURITY.md) for responsible defensive usage guidelines.

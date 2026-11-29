@@ -1,0 +1,90 @@
+name: vigilantx
+
+# ── VigilantX — unified demo stack ────────────────────────────────
+# One `docker compose up` brings up:
+#   dashboard          Command Dashboard (six-layer pipeline UI, Next.js)
+#   vigilantx-intel    OSINT engine (renamed from OSIRIS; Next.js, basePath /intel)
+#   vigilantx-intel-scanner  RECON scanner backend (Express, port 4000)
+#   nginx              unified reverse proxy on host :3000 → / = dashboard, /intel/ = engine
+#
+# Port map (host → service):
+#   3000 → nginx (:80)            — the SINGLE demo URL: http://localhost:3000
+#   4000 → vigilantx-intel-scanner (:4000)  — optional host access to the RECON API
+#   (The engine itself is NOT published on its own host port; it is reached only via /intel.)
+#
+# Runtime env (secrets kept out of the repo — fill root `.env` from `.env.example`):
+#   OMNIROUTE_API_KEY      gateway key for Zyron AI scoring/chat (dashboard)
+#   SCANNER_KEY            shared secret dashboard↔RECon scanner (optional; empty disables RECON)
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vigilantx-dashboard
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - OMNIROUTE_BASE_URL=http://host.docker.internal:20128/v1
+      - OMNIROUTE_MODEL=${OMNIROUTE_MODEL:-openrouter/google/gemma-4-26b-a4b-it:free}
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - default
+
+  vigilantx-intel:
+    build:
+      context: ./vigilantx-intel
+      dockerfile: Dockerfile
+    container_name: vigilantx-intel
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - SCANNER_URL=http://vigilantx-intel-scanner:4000
+      - SCANNER_KEY=${SCANNER_KEY:-}
+      - NODE_OPTIONS=--dns-result-order=ipv4first
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - default
+
+  vigilantx-intel-scanner:
+    build:
+      context: ./vigilantx-intel/intel
+      dockerfile: Dockerfile
+    container_name: vigilantx-intel-scanner
+    ports:
+      - "4000:4000"
+    environment:
+      - INTEL_PORT=4000
+    restart: unless-stopped
+    networks:
+      - default
+
+  nginx:
+    image: nginx:alpine
+    container_name: vigilantx-nginx
+    ports:
+      - "3000:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - dashboard
+      - vigilantx-intel
+    restart: unless-stopped
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge
